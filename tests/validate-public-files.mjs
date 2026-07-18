@@ -40,6 +40,7 @@ const requiredFiles = [
   'robots.txt',
   'sitemap.xml',
   'LICENSE',
+  '.github/workflows/pages.yml',
   'scripts/diagnose-amd-registration.ps1',
   'scripts/repair-amd-registration.ps1',
   'scripts/rollback-amd-registration.ps1',
@@ -94,6 +95,21 @@ for (const relativePath of canonicalFiles) {
   check(content.includes(canonical), `${relativePath} must reference the canonical URL.`);
 }
 check(discoveredCanonicalUrls.size === 1 && discoveredCanonicalUrls.has(canonical), 'All site files must use one consistent canonical URL.');
+
+const workflow = read('.github/workflows/pages.yml');
+for (const action of [
+  'actions/checkout@v6',
+  'actions/configure-pages@v5',
+  'actions/jekyll-build-pages@v1',
+  'actions/upload-pages-artifact@v4',
+  'actions/deploy-pages@v4',
+]) {
+  check(workflow.includes(action), `Pages workflow is missing ${action}.`);
+}
+check(workflow.includes('pages: write'), 'Pages workflow must grant pages: write.');
+check(workflow.includes('id-token: write'), 'Pages workflow must grant id-token: write.');
+check(workflow.includes('name: github-pages'), 'Pages workflow must use the github-pages environment.');
+check(workflow.includes('needs: build'), 'Pages deployment must depend on the build job.');
 
 const forbiddenPatterns = [
   ['Windows user profile path', new RegExp('C:' + '[\\\\/]' + 'Us' + 'ers' + '[\\\\/]', 'i')],
