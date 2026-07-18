@@ -3,6 +3,7 @@ description: Root cause, diagnosis, and guarded repair for missing AMD OpenGL an
 url: https://zogar89.github.io
 baseurl: /amd-loadlibrary-error-87-fix
 canonical_url: https://zogar89.github.io/amd-loadlibrary-error-87-fix/
+languages: [en, es]
 repository: Zogar89/amd-loadlibrary-error-87-fix
 markdown: kramdown
 permalink: pretty

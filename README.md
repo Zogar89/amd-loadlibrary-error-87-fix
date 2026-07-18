@@ -1,5 +1,7 @@
 # AMD LoadLibrary failed with error 87 after switching from NVIDIA
 
+**Languages:** English · [Español](es/README.md)
+
 This guide documents a confirmed Windows driver-installation failure in which an orphaned NVIDIA display-class co-installer prevented AMD software components from being registered. The base AMD display driver appeared to install successfully, but OpenGL and Vulkan were left unusable.
 
 The exact application error was:
