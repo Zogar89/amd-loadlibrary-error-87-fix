@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | default: site.title }}</title>
+    <meta name="description" content="{{ page.description | default: site.description }}">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://zogar89.github.io/amd-loadlibrary-error-87-fix/">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AMD LoadLibrary failed with error 87 after switching from NVIDIA">
+    <meta property="og:description" content="Root cause, diagnosis, and guarded repair for missing AMD OpenGL and Vulkan registration after replacing an NVIDIA GPU.">
+    <meta property="og:url" content="https://zogar89.github.io/amd-loadlibrary-error-87-fix/">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "AMD LoadLibrary failed with error 87 after switching from NVIDIA",
+        "description": "Root cause, diagnosis, and guarded repair for missing AMD OpenGL and Vulkan registration after replacing an NVIDIA GPU.",
+        "mainEntityOfPage": "https://zogar89.github.io/amd-loadlibrary-error-87-fix/",
+        "author": {
+          "@type": "Organization",
+          "name": "Community troubleshooting contributors"
+        },
+        "license": "https://opensource.org/license/mit"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is error 87 always caused by an old NVIDIA co-installer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This guide applies only when the stale registry entry, missing DLL, SetupAPI component failure, and missing AMD API registration evidence agree."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I run the repair on a mixed AMD and NVIDIA system?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The automated repair refuses when a present NVIDIA display adapter is detected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did the AMD installer report success?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The base display driver can finish while related software-component matching and final OpenGL or Vulkan registration fail."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-mark" href="{{ '/' | relative_url }}" aria-label="AMD error 87 guide home">
+          <span class="mark-icon" aria-hidden="true">87</span>
+          <span>AMD driver registration field guide</span>
+        </a>
+        <a class="repo-link" href="https://github.com/Zogar89/amd-loadlibrary-error-87-fix">View source on GitHub</a>
+      </div>
+    </header>
+    <main id="content" class="article-shell">
+      <article class="article-content">
+        {{ content }}
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>Evidence-led Windows graphics troubleshooting. No analytics, no external runtime scripts.</p>
+    </footer>
+  </body>
+</html>

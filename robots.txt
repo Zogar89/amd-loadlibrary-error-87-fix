@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zogar89.github.io/amd-loadlibrary-error-87-fix/sitemap.xml
+# Canonical: https://zogar89.github.io/amd-loadlibrary-error-87-fix/

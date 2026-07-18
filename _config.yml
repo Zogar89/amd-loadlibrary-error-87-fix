@@ -1,0 +1,12 @@
+title: AMD LoadLibrary failed with error 87 after switching from NVIDIA
+description: Root cause, diagnosis, and guarded repair for missing AMD OpenGL and Vulkan registration after replacing an NVIDIA GPU.
+url: https://zogar89.github.io
+baseurl: /amd-loadlibrary-error-87-fix
+canonical_url: https://zogar89.github.io/amd-loadlibrary-error-87-fix/
+repository: Zogar89/amd-loadlibrary-error-87-fix
+markdown: kramdown
+permalink: pretty
+exclude:
+  - docs/superpowers
+  - tests
+  - .worktrees
